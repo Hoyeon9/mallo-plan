@@ -70,6 +70,8 @@ Start with the decision that changes the most downstream work. Ask one at a time
 | External data transfer, APIs, or runtime AI | What may leave the device, where it may go, and what should happen when the service is down | Confirm the allowed boundary. Plan testing with synthetic data and keep unconfirmed transfers off. |
 | Migration, public launch, or hard-to-reverse changes | Which existing data must be kept, intended access, how to recognize a problem, and who can restore service | Record prerequisites and plan the verification and recovery steps before release. |
 
+Ask about user-visible consequences, such as setup effort, where files are processed, or ongoing costs. Offer a specific recommendation when the user is unsure. Explain implementation details on request. There is no fixed number of questions. Finish when the first useful result is defined and any pending decisions have clear consequences.
+
 ## Confirm before writing
 
 When the interview is done and before writing any document, show a short summary and ask whether this is what the user wants to build. Do this once, even when the user's document was detailed enough that no question was needed.
@@ -82,6 +84,4 @@ Keep it to a few lines in plain language:
 - What the agent decided on the user's behalf, such as how it runs, where data stays, and the look, each with its practical effect
 - Anything still pending and what it holds up
 
-End with one question, such as “Is this what you want to build, or should anything change?” If the user corrects something, update the decisions, revisit the affected branches, and show only the changed lines again. Write the documents once the user agrees.
-
-Ask about user-visible consequences, such as setup effort, where files are processed, or ongoing costs. Offer a specific recommendation when the user is unsure. Explain implementation details on request. Ask a single question when the answer determines the next one, and group a few when the same example or context answers them. There is no fixed total. Revisit affected branches when an answer changes the scope. Finish when the first useful result is defined and any pending decisions have clear consequences. [Starter plan and prompt](handoff.md)
+End with one question, such as “Is this what you want to build, or should anything change?” If the user corrects something, update the decisions, revisit the affected branches, and show only the changed lines again. Write the documents once the user agrees. [Starter plan and prompt](handoff.md)

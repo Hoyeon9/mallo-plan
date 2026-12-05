@@ -16,7 +16,7 @@ Read this when the purpose, first usable workflow, and acceptance examples are u
 | No location was named | One dedicated folder under the current working directory, `mallo-plan/<project-name>/`, holding every generated document. Use a short lowercase name with hyphens |
 | The session cannot write files | The conversation itself. Give each document as a separate block with a suggested filename |
 
-Use plain filenames such as `plan.md` and `prompt.md` unless the project has its own. Refer to other generated documents by paths relative to the folder that holds them, so the set still works after it is moved. Leave files outside that folder untouched unless the user named the project location.
+Use plain filenames such as `plan.md` and `prompt.md` unless the project has its own. The dedicated folder is only a holding place until the project location is known. The documents themselves move to the project, and the folder does not. Write every path inside the documents and the prompt as it will read once the documents sit at the top level of the project folder, so `plan.md` and not `mallo-plan/<project-name>/plan.md`. Leave files outside that folder untouched unless the user named the project location.
 
 ## Starter plan outline
 
@@ -90,17 +90,17 @@ Once the documents exist, list each one with its path and a one-line purpose. Th
 
 | Answer | Next step to give |
 | --- | --- |
-| Here, in this location | The documents are in place. Tell the user they can continue in this same location by pasting the prompt, and name the file to open first. If they also asked for implementation, continue from the prompt |
-| A new location elsewhere | Tell the user to move the whole document folder to that location and start the coding session there. Offer to move it when the session can reach the destination, and confirm the new paths afterward. Say that the prompt points to the documents by relative path, so it works once the folder is in the project |
-| An existing project elsewhere | Same as a new location. Also tell the user that the receiving agent should fit the plan into that project's existing specification, task tracker, and agent instructions before editing code, and say so in the prompt |
-| Not decided yet | Leave the documents where they are, repeat their location, and explain that the folder can be moved as one unit later |
+| Here, in this location | Move the generated documents out of the holding folder to the top level of this location and report the new paths. Tell the user they can continue here by pasting the prompt, and name the file to open first. If they also asked for implementation, continue from the prompt |
+| A new location elsewhere | Only the generated documents move. When the session can reach the destination, offer to move them to its top level and report the new paths. Otherwise list the files by name and tell the user to move just those files into the project folder, directly inside it and not in a subfolder, then start the coding session there. Say that the paths in the prompt already assume that placement, so nothing needs editing |
+| An existing project elsewhere | Same as a new location. Also tell the user that the receiving agent should fit the plan into that project's existing specification, task tracker, and agent instructions before editing code, and say so in the prompt. If the documents end up somewhere other than the top level, the paths inside them must be updated to match |
+| Not decided yet | Leave the documents in the holding folder, repeat their location, and explain that only those files need to be moved into the project later |
 
-Move files only into a destination the user stated, and never overwrite an existing file there without asking. After a move, report the final paths and what to paste or open first.
+Move files only into a destination the user stated, and never overwrite an existing file there without asking. After moving every document, remove the holding folder if it is empty. Report the final paths and what to paste or open first.
 
 ## Final handoff check
 
 - The user knows where each document is and what to do next for the location they chose.
-
+- Paths inside the documents and the prompt resolve once the documents sit at the top level of the project folder.
 - The user can identify what to paste into their coding tool and what the first result should look like.
 - The coding agent can locate project rules, preserve important behavior, and verify the first useful result.
 - Any unresolved permission, external transfer, or release check is attached to the affected task.
