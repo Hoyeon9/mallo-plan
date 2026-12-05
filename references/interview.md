@@ -1,0 +1,62 @@
+# Interview flow
+
+Read this at intake. Start with the user's words, samples, prior decisions, and any existing project. Assume the user knows their goal and workflow. The agent owns the technical choices. Ask in the user's language and use examples of inputs, people, and results.
+
+```mermaid
+flowchart TD
+    A[Read the request and available evidence] --> B{Does this decision apply}
+    B -->|No| H[Review the next decision]
+    B -->|Yes or unclear| C{Is the answer already supported}
+    C -->|Yes| D[Record it with its source]
+    C -->|No| E{Can the agent pick a reversible default}
+    E -->|Yes| F[Choose a default and record the reason]
+    E -->|No| G[Ask about the outcome that changes]
+    D --> H
+    F --> H
+    G --> I{Is the answer available}
+    I -->|Yes| J[Update decisions and revisit affected branches]
+    I -->|No| K[Mark the decision pending and identify blocked work]
+    J --> H
+    K --> H
+    H --> L{Does a consequential decision remain}
+    L -->|Yes| B
+    L -->|No| M[Prepare the plan and implementation prompt]
+```
+
+Mark decisions as confirmed, defaulted, assumed, or pending. Base confirmed facts on evidence. A default is an agent choice the user has delegated. An assumption is a provisional interpretation that can be changed safely. Keep business outcomes, access decisions, real-data transfers, and irreversible actions pending when the required decision is unavailable. Continue work that does not depend on it.
+
+## Facts to establish
+
+Review every row. Ask only when the available evidence leaves a consequential gap. One example can cover several rows.
+
+| Fact | Ask when | Example |
+| --- | --- | --- |
+| Purpose and user | People have different needs or success can mean several things | Who will use this first, and what should get easier? |
+| Representative input and output | The format or result is unclear | Can you describe one typical input and what you want to see afterward? |
+| Rules and exceptions | Missing, conflicting, or repeated inputs could change the result | If the completion date is blank but there is a certificate, should the person still appear on the list? |
+| Use environment | Device, installation, network, or existing tools change what is feasible | Will this run on one work computer, or do people need to open it from different devices? |
+| First milestone and acceptance | A useful first version or proof of success is unclear | Which one task should work from start to finish before we add anything else? |
+
+## Choose the next question
+
+| What is unresolved | Move to make | Example |
+| --- | --- | --- |
+| The first useful outcome is unclear | Ask for one real task from start to finish before asking about technology or style | “What are you doing today, and what would you like to have at the end?” |
+| An unanswered decision constrains another decision | Ask the prerequisite first. Use a concrete input and ask for the expected result | “One person has both a complete and an incomplete record in the same reporting period. Should this person appear?” Resolve that before deciding how to display the count. |
+| Several choices have the same practical effect and are reversible | Make a recommendation and continue. Ask a short question if the selection changes the user's work | Offer a downloadable CSV for a local tool when the user delegated the presentation. Ask about a shared dashboard only if remote access or concurrent use is relevant. |
+| An answer has already been provided | Use it and carry the evidence into the plan | “Keep rows whose Status is exactly Pending, keep all columns, write a separate file” specifies the selection, output, and original-file behavior. |
+| The user defers a consequential decision | State what can proceed and which later decision is needed | Use fictional records to build an internal preview while the allowed audience for real exports is pending. |
+
+Start with the decision that changes the most downstream work. Ask one at a time when an answer determines the next question. Group a few independent decisions when the same example answers them. Stop after the user can recognize a useful first result and the plan makes consequential unknowns visible. [Claude Code interviewing guidance](https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first) · [Spec Kit clarification example](https://github.com/github/spec-kit/blob/main/templates/commands/clarify.md) · [Superpowers brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md)
+
+## Conditional branches
+
+| If the request involves | Establish or ask about | Next action |
+| --- | --- | --- |
+| A screen, report, chart, or game | Intended use, existing brand or screen, or aesthetic preference where it affects acceptance | Consult [visual design](visual-design.md) and offer a task-appropriate direction. If there is an existing visual rule, follow it. If the user delegates, use the recommendation. For a low-impact choice, mention it without requiring a dedicated reply. Skip this branch when there is no visual output. |
+| Files and exports | Supported examples, missing data, expected output, and any authority to change originals | Default to preserving originals and use synthetic examples. Define failure behavior and apply the relevant [security checks](security.md). |
+| Saving, login, or shared records | Who can open, edit, or export which data, and how long the project needs it | Apply the related security checks, choose storage and access mechanisms internally, and record unresolved access policy. |
+| External data transfer, APIs, or runtime AI | What may leave the device, where it may go, and what should happen when the service is down | Confirm the allowed boundary. Plan testing with synthetic data and keep unconfirmed transfers off. |
+| Migration, public launch, or hard-to-reverse changes | Which existing data must be kept, intended access, how to recognize a problem, and who can restore service | Record prerequisites and plan the verification and recovery steps before release. |
+
+Ask about user-visible consequences, such as setup effort, where files are processed, or ongoing costs. Offer a specific recommendation when the user is unsure. Explain implementation details on request. Ask a single question when the answer determines the next one, and group a few when the same example or context answers them. There is no fixed total. Revisit affected branches when an answer changes the scope. Finish when the first useful result is defined and any pending decisions have clear consequences. [Starter plan and prompt](handoff.md)

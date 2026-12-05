@@ -1,0 +1,83 @@
+# Starter plan and implementation prompt
+
+Read this when the purpose, first usable workflow, and acceptance examples are understood. Write user-facing explanations and all generated project documents and prompts in the user's chosen language. Infer the language from the conversation if the user leaves it unspecified. Keep filenames, commands, code identifiers, and existing repository conventions.
+
+## Default deliverables
+
+1. **Starter plan.** Describe the goal, user, representative input and desired output, what the first version includes, how it runs, and how to recognize success. State any setup, cost, sharing, or data-handling consequence the user needs to know.
+2. **Copy-ready implementation prompt.** Give a new agent enough context to implement and check the first useful step. Use the project plan as the source of truth. For a file-less handoff, include the required context inline.
+3. **Project rules and task tracking when needed.** A small tool can put the specification, ordered checklist, and constraints in one plan. For a larger or existing project, use the current specification, plan, task tracker, and agent instructions. Put persistent instructions near the work and link them from a short `AGENTS.md`. Use existing files when they already serve that role.
+
+## Starter plan outline
+
+| Section | What to record |
+| --- | --- |
+| Goal and first use | Who starts the task, why, and what they should see at the end |
+| Scope and behavior | Representative input and output, key rules, failure behavior, out-of-scope work |
+| Environment and decisions | Where it runs, what the user must set up, internal choices that implementation depends on |
+| Look and feel, when there is visual output | Audience and first task, the design brief, the token list for color, type, spacing, radius, and elevation, required states, and the visual review. See [visual design](visual-design.md) |
+| Work and proof | First end-to-end step, dependent work, success and meaningful failure checks |
+| Data and open decisions | Data flow, applicable safeguards, who can see or send what, unresolved choices and the work they block |
+
+A requirement ID is useful when one requirement has several implementation or verification tasks. In a one-page plan, a clear link from the expected behavior to the check is enough. Separate confirmed facts, defaults, assumptions, and unresolved items. Record expected verification as planned until evidence exists.
+
+## Implementation prompt structure
+
+Localize this structure. Fill it with concrete project facts, keep the safeguards that apply to the workflow, and remove placeholders before giving it to the user.
+
+```text
+Build the first usable workflow described in the project plan: <goal and scope>.
+Read <project-local plan and applicable rules> before editing.
+Start with <first end-to-end task>. Preserve <existing constraints and data boundaries>.
+Use synthetic samples unless real-data use is confirmed. Keep secrets in the supported
+configuration mechanism. Leave <unresolved feature> disabled until <decision or check>.
+Before guiding a user through <applicable sensitive step>, explain the safe place or
+scope, the risky option to avoid, and how to verify the step without exposing data.
+Confirm <normal expected result> and <important failure or permission case>.
+Report how to run it, what you actually verified, and anything still pending.
+```
+
+For visual output, add the design brief and token values to the prompt or point to them in the plan. Tell the agent to define the tokens before building screens, reuse them instead of one-off values, and review one finished screen against them.
+
+Never label proposed commands as tested commands. Include requirements for permissions, private data, source files, and external transfer where they apply. Keep any needed persistent rule in the generated project or inline so a later agent can work without the original chat or installed skill. Mention architecture terms in implementation instructions only when they directly constrain the work. Explain user-facing effects in ordinary language.
+
+## Safety instructions carried by the prompt
+
+Put an explicit instruction in the generated prompt for each sensitive step the user is expected to perform, such as adding a secret, uploading real data, granting access, or deploying publicly. Tie the instruction to the action. Tell the next agent to give a brief warning **before** the setup steps, in the user's language, and to provide a concrete safe alternative and a check. For steps repeated after the first session, also put the rule in the project instructions and have the prompt point to it. Embed the key instruction in the prompt so the receiving agent can act on it even without the source skill.
+
+Example instruction to include for a private API key:
+
+> Before telling the user how to register the API key, explain that the key belongs in the deployment provider's verified private, server-side secret setting for the intended environment. Tell them to avoid public or browser-exposed settings and to keep the value out of chat, screenshots, source files, and the repository. Give the platform-specific steps after checking the official instructions. Verify the setup without requesting or displaying the value. If the private setting cannot be verified, keep the integration disabled and explain what needs to be checked.
+
+Use a short instruction tailored to the next step. If the user says a key was placed in public settings, follow the [secret exposure guidance](security.md#4-safety-guidance-when-the-user-takes-action) before retrying setup.
+
+## Worked example: first usable CSV report
+
+**Confirmed request.** “On one PC, select rows whose Status is exactly Pending, keep all columns, and save a separate CSV. If Status is missing, tell me.”
+
+**Starter plan excerpt.** Select an input file, validate its header, filter matching rows, and save a new CSV. The original stays untouched. A valid file with no matches produces a header-only result. A file without Status produces an error naming the missing column and creates no output. The first milestone is completing that flow from the normal entry point using fictional records. The header-only behavior is an explicit default unless the user confirmed it.
+
+**Copy-ready prompt excerpt.**
+
+```text
+Implement the local CSV flow in the project plan. Validate that the header
+contains Status before writing. Keep rows whose Status is exactly Pending
+and preserve every input column. Save a separate result and preserve the
+original. Use fictional CSV examples.
+
+Verify a file containing one Pending row and one Done row. The result
+should contain only the Pending row and the original columns. Verify
+a file with no Pending rows produces a header-only result. Verify a file
+missing Status reports the missing column and creates no result. Report
+how to run it and which checks actually ran.
+```
+
+For a larger handoff, link each affected requirement to a task and a check. For example, `REQ-04: Only authorized team members can export a report` links to the export permission task and its own-team allowed and cross-team denied checks. Use `AGENTS.md` as the route to durable rules and keep verification evidence next to the relevant task. [Addy Osmani's task breakdown](https://github.com/addyosmani/agent-skills/blob/main/skills/planning-and-task-breakdown/SKILL.md) · [Superpowers planning](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md) · [OpenAI's repository guidance](https://openai.com/index/harness-engineering/)
+
+## Final handoff check
+
+- The user can identify what to paste into their coding tool and what the first result should look like.
+- The coding agent can locate project rules, preserve important behavior, and verify the first useful result.
+- Any unresolved permission, external transfer, or release check is attached to the affected task.
+- For any applicable sensitive step, the prompt tells a fresh agent what to warn the user about before the action, what safe option to give, and how to verify it without asking for sensitive values.
+- The plan and prompt use the same language and agree on scope, choices, and verification status.

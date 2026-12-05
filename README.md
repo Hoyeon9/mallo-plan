@@ -1,0 +1,32 @@
+# Mallo Plan
+
+## 한국어
+
+Mallo Plan은 **AI와 함께 바이브코딩의 결과물을 안정적으로 만들도록 돕는 기획 스킬**입니다. 사용자는 만들고 싶은 것, 사용 상황, 예시 결과를 설명합니다. 에이전트는 그 말을 구현할 수 있는 **기본 계획서와 실행 프롬프트**로 바꿉니다.
+
+- **질문은 결과가 달라질 때만.** 대화와 예시에서 답을 먼저 찾습니다. 화면이 필요하고 스타일이 미정이면 용도에 맞는 권장안을 주고 취향을 확인합니다. 화면이 없는 도구는 결과 형식이나 잘못된 입력을 처리하는 방식으로 바로 넘어갑니다.
+- **기술 선택은 에이전트가.** 실행 환경에 맞는 엔진·라이브러리와 구조를 고릅니다. 패턴 이름과 전문 용어는 내부 설계에서 쓰고, 사용자가 알아야 하는 차이는 “설치 없이 쓸 수 있어요”, “자료는 이 PC에서만 처리해요”처럼 설명합니다. 사용자가 물으면 선택 이유를 풀어서 설명합니다.
+- **보안은 기능에 맞춰 자동 적용.** 자료의 저장·전송, 개인정보 노출, API 키, 로그인·권한, DB, 공개 서비스의 악용 방지를 기본으로 점검합니다. 실제 자료를 쓰거나 공개하는 데 필요한 조건이 미정이면 가상 자료로 가능한 작업을 이어가고, 해당 기능에 확인 조건을 붙입니다. 기술별 추가 조사와 검증 기준은 [보안 문서](references/security.md)에 있습니다.
+- **산출물은 바로 쓸 수 있게.** 작은 작업은 한 장의 계획과 복사해 쓸 수 있는 첫 실행 프롬프트로 시작합니다. 필요에 따라 명세·TODO·`AGENTS.md`·규칙 문서를 추가하고, 다음 에이전트가 이전 대화 없이도 목표와 완료 기준을 읽을 수 있게 합니다. [인계 규칙](references/handoff.md)
+
+## English
+
+Mallo Plan is a planning skill that helps you **get reliable results when vibe coding with AI**. Users describe what they want to build, how they will use it, and an example of the expected result. The agent turns that into a **starter plan and a ready-to-use implementation prompt**.
+
+- **Ask only when the answer changes the result.** Look for answers in the conversation and examples first. If the project needs a screen and its style is still open, recommend a direction suited to the task and ask about preferences. For tools without a screen, move on to decisions such as the output format or how to handle invalid inputs.
+- **Let the agent make technical choices.** Choose an engine, libraries, and structure that fit where the project will run. Keep pattern names and technical terms in the internal design. Explain practical differences in everyday terms, such as “You can use it without installing anything” or “Your data is processed only on this PC.” Explain the reasoning when asked.
+- **Apply security automatically as features require it.** Review how data is stored and transferred, where personal information could be exposed, how API keys and permissions are handled, how the database is protected, and how to prevent abuse of public services. If requirements for using real data or making a feature public are unclear, continue with synthetic data where possible and record what must be confirmed for that feature. See the [security guide](references/security.md) for additional research and verification criteria.
+- **Make deliverables ready to use.** For a small task, start with a one-page plan and a copy-ready prompt for the first implementation step. Add a specification, TODO list, `AGENTS.md`, and project rules as needed. The next agent should be able to find the goal and acceptance criteria without the original conversation. [Handoff rules](references/handoff.md)
+
+## Reference map / 참고 문서
+
+| Reference / 문서 | When to read it / 읽는 시점 |
+| --- | --- |
+| [Interview / 질문 흐름](references/interview.md) | At intake and after an answer changes the scope / 처음 요청을 파악할 때와 답변으로 범위가 바뀔 때 |
+| [Handoff / 계획서와 실행 프롬프트](references/handoff.md) | When drafting the starter plan, prompt, and project rules / 계획서·프롬프트·규칙을 작성할 때 |
+| [Architecture / 아키텍처](references/architecture.md) | When choosing a runtime, toolset, or system boundary / 실행 환경·기술·시스템 경계를 정할 때 |
+| [Patterns / 엔지니어링 패턴](references/patterns.md) | When a concrete problem needs a pattern / 구체적인 구조 문제가 있어 패턴을 검토할 때 |
+| [Visual design / 시각 디자인](references/visual-design.md) | When the deliverable has a visual component / 시각 결과물이 필요할 때 |
+| [Security / 보안](references/security.md) | Read the baseline during intake, then the applicable sections as features emerge / 시작할 때 공통 기준을 읽고 기능이 확인되면 관련 절을 읽을 때 |
+
+[SKILL.md](SKILL.md) defines when the skill applies, the language policy, the question flow, when to read each reference, and handoff checks. / [SKILL.md](SKILL.md)에는 스킬 적용 조건, 언어 규칙, 질문 흐름, 참고 문서를 읽는 시점, 인계 점검 기준이 있습니다. [Agent Skills specification / Agent Skills 명세](https://agentskills.io/specification)
