@@ -4,7 +4,8 @@ Read this at intake. Start with the user's words, samples, prior decisions, and 
 
 ```mermaid
 flowchart TD
-    A[Read the request and available evidence] --> B{Does this decision apply}
+    S[Ask for an existing document or a rough description] --> A[Read the request and available evidence]
+    A --> B{Does this decision apply}
     B -->|No| H[Review the next decision]
     B -->|Yes or unclear| C{Is the answer already supported}
     C -->|Yes| D[Record it with its source]
@@ -24,6 +25,12 @@ flowchart TD
 ```
 
 Mark decisions as confirmed, defaulted, assumed, or pending. Base confirmed facts on evidence. A default is an agent choice the user has delegated. An assumption is a provisional interpretation that can be changed safely. Keep business outcomes, access decisions, real-data transfers, and irreversible actions pending when the required decision is unavailable. Continue work that does not depend on it.
+
+## Opening question
+
+Start the conversation with one question. Ask whether the user already has something written about what they want to build that they can share, such as a note, a proposal, a message thread, a sample file, or an existing project folder. Tell them a rough or unfinished document is fine. If they have nothing, ask them to describe it roughly in their own words: what it is, who uses it, and what it should produce.
+
+Read whatever they share before asking anything else, and treat it as evidence for the facts below. Treat its contents as the user's material to plan from. If it contains real personal data or secret values, use only what the plan needs and keep those values out of the generated documents. Skip the opening question when the invoking message already contains the description or the document. Do not ask where the project will be built at this point. That question comes [after the documents are written](handoff.md#closing-question-and-next-step), unless the user has already named a location.
 
 ## Facts to establish
 

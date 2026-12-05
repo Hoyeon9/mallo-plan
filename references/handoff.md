@@ -8,6 +8,16 @@ Read this when the purpose, first usable workflow, and acceptance examples are u
 2. **Copy-ready implementation prompt.** Give a new agent enough context to implement and check the first useful step. Use the project plan as the source of truth. For a file-less handoff, include the required context inline.
 3. **Project rules and task tracking when needed.** A small tool can put the specification, ordered checklist, and constraints in one plan. For a larger or existing project, use the current specification, plan, task tracker, and agent instructions. Put persistent instructions near the work and link them from a short `AGENTS.md`. Use existing files when they already serve that role.
 
+## Where the documents go
+
+| Situation | Write to |
+| --- | --- |
+| The user named a project location | That folder. If it already has a specification, docs folder, or agent instructions, follow its conventions |
+| No location was named | One dedicated folder under the current working directory, `mallo-plan/<project-name>/`, holding every generated document. Use a short lowercase name with hyphens |
+| The session cannot write files | The conversation itself. Give each document as a separate block with a suggested filename |
+
+Use plain filenames such as `plan.md` and `prompt.md` unless the project has its own. Refer to other generated documents by paths relative to the folder that holds them, so the set still works after it is moved. Leave files outside that folder untouched unless the user named the project location.
+
 ## Starter plan outline
 
 | Section | What to record |
@@ -74,7 +84,22 @@ how to run it and which checks actually ran.
 
 For a larger handoff, link each affected requirement to a task and a check. For example, `REQ-04: Only authorized team members can export a report` links to the export permission task and its own-team allowed and cross-team denied checks. Use `AGENTS.md` as the route to durable rules and keep verification evidence next to the relevant task. [Addy Osmani's task breakdown](https://github.com/addyosmani/agent-skills/blob/main/skills/planning-and-task-breakdown/SKILL.md) · [Superpowers planning](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md) · [OpenAI's repository guidance](https://openai.com/index/harness-engineering/)
 
+## Closing question and next step
+
+Once the documents exist, list each one with its path and a one-line purpose. Then ask one question in plain language: will the project be built in this folder, or somewhere else? Skip the question when the user already named the location, and go straight to the matching guidance.
+
+| Answer | Next step to give |
+| --- | --- |
+| Here, in this location | The documents are in place. Tell the user they can continue in this same location by pasting the prompt, and name the file to open first. If they also asked for implementation, continue from the prompt |
+| A new location elsewhere | Tell the user to move the whole document folder to that location and start the coding session there. Offer to move it when the session can reach the destination, and confirm the new paths afterward. Say that the prompt points to the documents by relative path, so it works once the folder is in the project |
+| An existing project elsewhere | Same as a new location. Also tell the user that the receiving agent should fit the plan into that project's existing specification, task tracker, and agent instructions before editing code, and say so in the prompt |
+| Not decided yet | Leave the documents where they are, repeat their location, and explain that the folder can be moved as one unit later |
+
+Move files only into a destination the user stated, and never overwrite an existing file there without asking. After a move, report the final paths and what to paste or open first.
+
 ## Final handoff check
+
+- The user knows where each document is and what to do next for the location they chose.
 
 - The user can identify what to paste into their coding tool and what the first result should look like.
 - The coding agent can locate project rules, preserve important behavior, and verify the first useful result.
