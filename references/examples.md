@@ -35,7 +35,8 @@ Character: calm, roomy, readable at arm's length.
 Tokens
   color      surface #F7F8F7, card #FFFFFF, text #1E2422, muted text #5E6965,
              border #DDE2DF, accent #1F7A5C, error #B3261E
-  type       Pretendard. 16 body, 20 student name, 28 heading.
+  type       One sans-serif family that fully covers the user's language.
+             16 body, 20 student name, 28 heading.
              Weights 400 and 600. Line height 1.5
   spacing    4, 8, 12, 16, 24, 32
   radius     8 for controls, 12 for cards, fully round for the status pill
