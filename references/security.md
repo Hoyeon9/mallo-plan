@@ -44,7 +44,7 @@ Record the question, relevant version or service plan, source and date, resultin
 
 ## 4. Safety guidance when the user takes action
 
-Carry applicable instructions into the [implementation prompt](handoff.md#safety-instructions-carried-by-the-prompt). Warn the user in ordinary language immediately before a sensitive step. Name the actual decision, where to do it safely, and one check that confirms the intended outcome. Keep the reminder tied to the action.
+Carry applicable instructions into the [project instructions](handoff.md#safety-instructions-carried-by-the-project-instructions). Warn the user in ordinary language immediately before a sensitive step. Name the actual decision, where to do it safely, and one check that confirms the intended outcome. Keep the reminder tied to the action.
 
 | User action | What the next agent should say and check |
 | --- | --- |

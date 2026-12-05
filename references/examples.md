@@ -51,52 +51,60 @@ width, every row at least 44 px tall, arrived shown by icon and text as
 well as color, text contrast checked on the real backgrounds
 ```
 
-## Prompt excerpt
-
-```text
-Build the attendance page described in plan.md. Read AGENTS.md and plan.md before editing.
-Start with today's list: tap a row to mark the student arrived, tap again to
-undo, and show how many have not arrived. Keep every record on the device
-and use the fictional student names in plan.md.
-
-Define the tokens in the "Look and feel" section as CSS variables first and
-use only those values. When the screen works, compare it with that section
-and fix any spacing, color, or radius that does not come from a token.
-
-Verify that marking and undoing change the count, that an empty list shows
-its own message, and that a failed save tells the user and keeps the
-previous state. Report how to run it and which checks actually ran.
-
-When I report a problem, ask what I did, what I expected, and what I saw,
-and reproduce it before changing code. Make one change at a time. Save each
-working state with version control and tell me when you have done so.
-```
-
 ## AGENTS.md excerpt
+
+The rules that must hold in every session and the working habits live here, so the start message stays short. This is one screen, so there is no `TODO.md`.
 
 ```markdown
 # Project instructions
 
-Before editing, read [plan.md](plan.md) for the scope and checks and
-[prompt.md](prompt.md) for the first milestone. In later sessions, check the
-current task and use the prompt as context for how the project began.
+Before editing, read [plan.md](plan.md). It is the source for scope and checks.
+Change its scope or rules only after the user agrees. Update a check's status
+when you have run it.
 
-Keep attendance records on the device and use fictional names in examples
-and checks.
+## Always
+
+- Keep every attendance record on the tablet. Do not add a server, an outside
+  script, or analytics.
+- Use the fictional student names in plan.md for examples and checks.
+- Use only the token values in the plan's "Look and feel" section. Define them
+  as CSS variables before building the screen.
+
+## How to work
+
+- When the user reports a problem, ask what they did, what they expected, and
+  what they saw. Reproduce it before changing code and say what caused it.
+- Make one change at a time. Say what changed and how to check it.
+- Save each working state with git and tell the user. Never discard their work
+  without asking.
+- Report which checks actually ran. Do not report a planned check as done.
+```
+
+## Start message
+
+The plan's opening summary ends with this, and the closing reply repeats it.
+
+```text
+Read AGENTS.md and plan.md, then build today's list from plan.md: tap a row to
+mark the student arrived, tap again to undo, and show how many have not arrived.
+When it works, tell me how to run it and which checks you actually ran.
 ```
 
 ## Closing
 
-> I wrote three documents.
+> I wrote two documents.
 >
 > - `mallo-plan/attendance-check/plan.md`: what we are building and how to check it
-> - `mallo-plan/attendance-check/prompt.md`: the text to paste into your coding tool
-> - `mallo-plan/attendance-check/AGENTS.md`: where the coding agent starts and the rules it follows
+> - `mallo-plan/attendance-check/AGENTS.md`: the rules the coding agent follows every time
 >
 > Will you build this in this folder, or somewhere else?
 
 The user answers that the project will live in `D:\study-room`, which this session cannot reach.
 
-> Move `plan.md`, `prompt.md`, and `AGENTS.md` into `D:\study-room`, directly inside it and not in a subfolder. Then open your coding tool in that folder and paste the contents of `prompt.md`. The first thing you should be able to try is today's list with a working tap.
+> Move `plan.md` and `AGENTS.md` into `D:\study-room`, directly inside it and not in a subfolder. Then open your coding tool in that folder and paste this:
+>
+> “Read AGENTS.md and plan.md, then build today's list from plan.md: tap a row to mark the student arrived, tap again to undo, and show how many have not arrived. When it works, tell me how to run it and which checks you actually ran.”
+>
+> The first thing you should be able to try is today's list with a working tap.
 >
 > Three habits will help from there. If something looks wrong, tell it what you did, what you expected, and what you saw. Ask for one change at a time. When something works, ask it to save that state so you can come back to it.

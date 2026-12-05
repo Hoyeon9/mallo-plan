@@ -23,7 +23,7 @@ flowchart TD
     L -->|Yes| B
     L -->|No| N[Summarize and ask if this is what to build]
     N -->|Corrected| J
-    N -->|Agreed| M[Prepare the plan and implementation prompt]
+    N -->|Agreed| M[Prepare the plan and project instructions]
 ```
 
 Mark decisions as confirmed, defaulted, assumed, or pending. Base confirmed facts on evidence. A default is an agent choice the user has delegated. An assumption is a provisional interpretation that can be changed safely. Keep business outcomes, access decisions, real-data transfers, and irreversible actions pending when the required decision is unavailable. Continue work that does not depend on it.
@@ -84,4 +84,4 @@ Keep it to a few lines in plain language:
 - What the agent decided on the user's behalf, such as how it runs, where data stays, and the look, each with its practical effect
 - Anything still pending and what it holds up
 
-End with one question, such as “Is this what you want to build, or should anything change?” If the user corrects something, update the decisions and revisit the affected branches. When the correction is clear and the user accepted the rest, say in one line what changed and write the documents. Show the changed lines and ask again only when the correction is ambiguous or changes the scope or another decision. [Starter plan and prompt](handoff.md)
+End with one question, such as “Is this what you want to build, or should anything change?” If the user corrects something, update the decisions and revisit the affected branches. When the correction is clear and the user accepted the rest, say in one line what changed and write the documents. Show the changed lines and ask again only when the correction is ambiguous or changes the scope or another decision. [Starter plan and project instructions](handoff.md)
