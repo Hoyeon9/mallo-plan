@@ -21,7 +21,9 @@ flowchart TD
     K --> H
     H --> L{Does a consequential decision remain}
     L -->|Yes| B
-    L -->|No| M[Prepare the plan and implementation prompt]
+    L -->|No| N[Summarize and ask if this is what to build]
+    N -->|Corrected| J
+    N -->|Agreed| M[Prepare the plan and implementation prompt]
 ```
 
 Mark decisions as confirmed, defaulted, assumed, or pending. Base confirmed facts on evidence. A default is an agent choice the user has delegated. An assumption is a provisional interpretation that can be changed safely. Keep business outcomes, access decisions, real-data transfers, and irreversible actions pending when the required decision is unavailable. Continue work that does not depend on it.
@@ -54,6 +56,8 @@ Review every row. Ask only when the available evidence leaves a consequential ga
 | An answer has already been provided | Use it and carry the evidence into the plan | “Keep rows whose Status is exactly Pending, keep all columns, write a separate file” specifies the selection, output, and original-file behavior. |
 | The user defers a consequential decision | State what can proceed and which later decision is needed | Use fictional records to build an internal preview while the allowed audience for real exports is pending. |
 
+Before each next question, say in one sentence what you newly understood or how you interpreted the last answer, then leave a blank line and ask the question. Put it in the user's own terms, such as “So you mean a list of people who have not finished the course yet.” State an interpretation, not a repeat of their words. Skip it when the answer was a plain yes, no, or a choice with nothing to interpret. This also applies to the first question after the opening document or description.
+
 Start with the decision that changes the most downstream work. Ask one at a time when an answer determines the next question. Group a few independent decisions when the same example answers them. Stop after the user can recognize a useful first result and the plan makes consequential unknowns visible. [Claude Code interviewing guidance](https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first) · [Spec Kit clarification example](https://github.com/github/spec-kit/blob/main/templates/commands/clarify.md) · [Superpowers brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md)
 
 ## Conditional branches
@@ -65,5 +69,19 @@ Start with the decision that changes the most downstream work. Ask one at a time
 | Saving, login, or shared records | Who can open, edit, or export which data, and how long the project needs it | Apply the related security checks, choose storage and access mechanisms internally, and record unresolved access policy. |
 | External data transfer, APIs, or runtime AI | What may leave the device, where it may go, and what should happen when the service is down | Confirm the allowed boundary. Plan testing with synthetic data and keep unconfirmed transfers off. |
 | Migration, public launch, or hard-to-reverse changes | Which existing data must be kept, intended access, how to recognize a problem, and who can restore service | Record prerequisites and plan the verification and recovery steps before release. |
+
+## Confirm before writing
+
+When the interview is done and before writing any document, show a short summary and ask whether this is what the user wants to build. Do this once, even when the user's document was detailed enough that no question was needed.
+
+Keep it to a few lines in plain language:
+
+- What is being built and who uses it
+- The first result the user will be able to try
+- What this first version leaves out
+- What the agent decided on the user's behalf, such as how it runs, where data stays, and the look, each with its practical effect
+- Anything still pending and what it holds up
+
+End with one question, such as “Is this what you want to build, or should anything change?” If the user corrects something, update the decisions, revisit the affected branches, and show only the changed lines again. Write the documents once the user agrees.
 
 Ask about user-visible consequences, such as setup effort, where files are processed, or ongoing costs. Offer a specific recommendation when the user is unsure. Explain implementation details on request. Ask a single question when the answer determines the next one, and group a few when the same example or context answers them. There is no fixed total. Revisit affected branches when an answer changes the scope. Finish when the first useful result is defined and any pending decisions have clear consequences. [Starter plan and prompt](handoff.md)
