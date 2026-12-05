@@ -22,7 +22,7 @@ Give the user the question, decision, or next step directly in their language. K
 2. Ask only when an unresolved answer would change the result, scope, or an important data or access decision. Follow the interview flow for how to choose, order, and phrase the questions. Give each question [numbered options or an example answer](references/interview.md#make-each-question-easy-to-answer) so the user can answer by picking or adapting, and keep a free answer open. If the evidence is sufficient, go straight to the confirmation in step 5.
 3. Choose suitable technical and visual defaults when the user delegates them. Record what is confirmed, defaulted, assumed, or pending. Explain practical effects such as installation, cost, sharing, or where data is processed. Keep pattern names and specialist comparisons internal unless the user asks for them.
 4. Revisit the affected questions when an answer changes the intended workflow or exposure. Keep unresolved business rules, access, real-data transfers, and irreversible actions explicit. Mark the work that depends on them as pending and continue with the parts that can proceed.
-5. Before writing any document, [confirm the summary with the user](references/interview.md#confirm-before-writing) once and apply any correction first.
+5. Before writing any document, [confirm the summary with the user](references/interview.md#confirm-before-writing) once, so a misunderstanding can be corrected before it reaches the documents. Apply any correction first.
 
 ## Read the relevant references
 
