@@ -32,7 +32,7 @@ Use `plan.md`, `AGENTS.md`, and `TODO.md` unless the project has its own convent
 | --- | --- |
 | Goal and first use | Who starts the task, why, and what they should see at the end |
 | Scope and behavior | Representative input and output, key rules, failure behavior, out-of-scope work |
-| Environment and decisions | Where it runs, what the user must set up, internal choices that implementation depends on |
+| Environment and decisions | Where it runs, what the user must set up, internal choices that implementation depends on, and for a new project a short [layout tree](architecture.md#project-layout) |
 | Look and feel, when there is visual output | Audience and first task, the design brief, the token list for color, type, spacing, radius, and elevation, required states, and the visual review. See [visual design](visual-design.md) |
 | Work and proof | First end-to-end step, dependent work, success and meaningful failure checks |
 | Data and open decisions | Data flow, applicable safeguards, who can see or send what, unresolved choices and the work they block |
@@ -77,7 +77,7 @@ A rule belongs under Always only when it is one of these:
 
 - A condition the user stated as absolute, such as “nothing leaves this PC”
 - A boundary where breaking it causes loss, exposure, or a misleading result, such as changing the original file, using real personal data in examples, or adding an outside service
-- A choice the rest of the project depends on and that a later session could undo without noticing, such as “one file, no install”
+- A choice the rest of the project depends on and that a later session could undo without noticing, such as “one file, no install” or “the rules file has no screen or file access”
 
 State each rule as something the agent does or never does, in one line, and add the reason when it is not obvious. Business rules that decide the output, such as which rows are kept, stay in the plan. So do defaults that are safe to change. If nothing qualifies beyond synthetic samples and protecting the user's work, write those two and stop.
 

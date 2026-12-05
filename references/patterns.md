@@ -36,6 +36,6 @@ Use this guide when [architecture](architecture.md) identifies a concrete proble
 
 1. State the unresolved problem with one concrete example and explain where the simpler design fails. Check the repository for an existing solution and the exact framework's official guidance before searching more broadly.
 2. Research only the mechanism that might solve the problem. Prefer authoritative framework docs, a maintainer's design notes, or the original pattern literature. Compare the simplest working option with a named pattern only when the difference affects complexity, correctness, or future changes already in scope.
-3. Record the selected behavior, boundary, reason, a verification case, and the source for any stack-specific choice. Confirm critical assumptions in a small example when feasible. Put repeatable conventions in the project rules and carry the decision into the [handoff](handoff.md).
+3. Record the selected behavior, boundary, where it lives in the [project layout](architecture.md#project-layout), reason, a verification case, and the source for any stack-specific choice. Confirm critical assumptions in a small example when feasible. Put repeatable conventions in the project rules and carry the decision into the [handoff](handoff.md).
 
 For workflow states, start with explicit allowed transitions. For partial writes and repeated requests, use the [failure and retry checks](architecture.md#shared-state-and-retries) before adding a broader pattern.

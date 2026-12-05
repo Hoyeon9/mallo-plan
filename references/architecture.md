@@ -29,8 +29,18 @@ Read this once the intended workflow and environment are understood. Use it to m
 - **State and failure.** Make ownership of persistent and in-progress information clear. Define the expected result of a failed write, cancellation, repeat run, or external service failure where applicable.
 - **One real flow.** Trace at least one representative path from input to output, including its boundary checks and how to recognize success.
 - **Evidence and simplification.** Record the smallest structure that satisfies these checks. Consult [patterns](patterns.md) only for a concrete issue that needs a specific design. Keep the technical choices required to reproduce the project in its [handoff](handoff.md).
+- **Where each part lives.** A boundary is only kept if the code has a place for it. See [project layout](#project-layout).
 
 For a small CSV tool, a sufficient plan can say: the command or screen chooses the input and output. A parser validates the required columns. A separate rule selects matching rows. A writer preserves the original and writes a new file only after validation succeeds. Test the selection without file or UI dependencies, then run one real-format synthetic file through the normal entry point.
+
+### Project layout
+
+Turn the boundaries above, and any pattern chosen for them, into file and folder locations. The design decides what is kept apart. The layout keeps it apart in later sessions.
+
+- **Existing project or framework.** Follow its layout and naming. Add new parts where nearby features of the same kind already live.
+- **New project.** Write a short tree in the plan's environment and decisions section, about five to ten lines. Give each entry one line saying what it holds and what it must not depend on. Include where tests, synthetic samples, and any vendored library go, and keep the plan and `AGENTS.md` at the top level.
+- **Size.** A one-file tool can stay one file with the rule in its own function. Split into files when a boundary needs its own tests or wraps an outside library or format. Do not add folders for parts that do not exist yet.
+- **Rules for later sessions.** When breaking a boundary would go unnoticed, such as rules moving into the screen code, put it in `AGENTS.md` under the rules that must always hold, naming the location. Keep pattern names out of user-facing text. Name the folder or file instead.
 
 ### Shared state and retries
 
