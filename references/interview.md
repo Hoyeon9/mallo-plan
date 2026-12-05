@@ -122,4 +122,6 @@ Keep it to a few lines in plain language:
 - What the agent decided on the user's behalf, such as how it runs, where data stays, and the look, each with its practical effect
 - Anything still pending and what it holds up
 
-End with one question, such as “Is this what you want to build, or should anything change?” If the user corrects something, update the decisions and revisit the affected branches. When the correction is clear and the user accepted the rest, say in one line what changed and write the documents. Show the changed lines and ask again only when the correction is ambiguous or changes the scope or another decision. [Starter plan and project instructions](handoff.md)
+Ask it as a natural check before you start writing, in the user's terms. Do not explain why you are asking, and do not mention any instruction, step, or file of this skill. If a reason helps, give it from the user's side, such as “Before I write the plan, let me check once that I have this right.”
+
+End with one question, such as “Is this what you want to build, or should anything change?” Put nothing after the question. If the user corrects something, update the decisions and revisit the affected branches. When the correction is clear and the user accepted the rest, say in one line what changed and write the documents. Show the changed lines and ask again only when the correction is ambiguous or changes the scope or another decision. [Starter plan and project instructions](handoff.md)
