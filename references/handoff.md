@@ -147,9 +147,19 @@ The user keeps working with the coding agent after the first session, and the fi
 | --- | --- | --- |
 | Report a wrong result clearly | Say what you did, what you expected, and what happened instead. Paste the message or result as it appeared, after removing passwords, keys, and real personal details | When a report is vague, ask for those three things. Reproduce the problem before changing code, and say what caused it |
 | One change at a time | Ask for one fix or addition, check it, and then ask for the next | Keep each change small. Say what changed and how to check it. Leave unrequested changes out |
-| Save each working state | When something works, ask the agent to save that state so you can return to it | Use version control and save each working state with a plain description. Set it up if the project has none and tell the user. Before a larger change, say how to get back, and never discard the user's work without asking |
+| Save each working state | When something works, ask the agent to save that state so you can return to it | Save each working state as described in [saving working states](#saving-working-states). Before a larger change, say how to get back, and never discard the user's work without asking |
 
 Use everyday words with the user, such as “save this state,” and keep the version control commands in `AGENTS.md`.
+
+### Saving working states
+
+The user's computer may not have git, and some coding tools only offer their own undo, which may be off by default or work only inside that tool. Put these rules in `AGENTS.md` so the agent handles each case:
+
+- **Check first.** At the start, check whether git is available and whether the project already has a repository. Use an existing repository as it is.
+- **Ask before installing.** If git is missing, explain in one line what it does for the user, such as “it lets us return to any version that worked,” and ask before installing it. Do not install it without a yes.
+- **Without git.** When the user declines or installation is not possible, keep one copy of the last working state in a single backup folder inside the project, such as `_last-working/`, and replace it each time something works. Do not keep a series of backups. Leave out the backup folder itself, real data, generated results, and libraries that can be downloaded again. Never edit files in the backup. Tell the user where it is and how to restore it. If returning to older states becomes a need, suggest git again. A coding tool's own undo can be used as well, but not instead of this.
+- **What a save contains.** Save only the changes that belong to the working state, with a plain description. Keep real data, secrets, and generated results out of the repository and backups, and add them to `.gitignore` when git is used.
+- **Stay local.** Do not connect a remote repository or push unless the user asks.
 
 ## Worked example: first usable CSV report
 
@@ -178,8 +188,11 @@ when you have run it.
 - When the user reports a problem, ask what they did, what they expected, and
   what they saw. Reproduce it before changing code and say what caused it.
 - Make one change at a time. Say what changed and how to check it.
-- Save each working state with git and tell the user. Never discard their work
-  without asking.
+- Save each working state with git and tell the user. If git is missing, ask
+  before installing it. Without git, keep one copy of the last working state
+  in `_last-working/`, replaced each time, and say how to restore it. Keep real
+  data and secrets out of saves, and do not push unless the user asks. Never
+  discard their work without asking.
 - Report which checks actually ran. Do not report a planned check as done.
 ```
 

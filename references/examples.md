@@ -81,8 +81,11 @@ when you have run it.
 - When the user reports a problem, ask what they did, what they expected, and
   what they saw. Reproduce it before changing code and say what caused it.
 - Make one change at a time. Say what changed and how to check it.
-- Save each working state with git and tell the user. Never discard their work
-  without asking.
+- Save each working state with git and tell the user. If git is missing, ask
+  before installing it. Without git, keep one copy of the last working state
+  in `_last-working/`, replaced each time, and say how to restore it. Keep real
+  data and secrets out of saves, and do not push unless the user asks. Never
+  discard their work without asking.
 - Report which checks actually ran. Do not report a planned check as done.
 ```
 
