@@ -84,4 +84,4 @@ Keep it to a few lines in plain language:
 - What the agent decided on the user's behalf, such as how it runs, where data stays, and the look, each with its practical effect
 - Anything still pending and what it holds up
 
-End with one question, such as “Is this what you want to build, or should anything change?” If the user corrects something, update the decisions, revisit the affected branches, and show only the changed lines again. Write the documents once the user agrees. [Starter plan and prompt](handoff.md)
+End with one question, such as “Is this what you want to build, or should anything change?” If the user corrects something, update the decisions and revisit the affected branches. When the correction is clear and the user accepted the rest, say in one line what changed and write the documents. Show the changed lines and ask again only when the correction is ambiguous or changes the scope or another decision. [Starter plan and prompt](handoff.md)

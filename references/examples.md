@@ -26,15 +26,18 @@ Restate what you understood, then ask the next question. [Interview flow](interv
 
 ## Plan excerpt: look and feel
 
-The plan carries the design brief and tokens because the coding agent will not have this skill. [Visual design](visual-design.md#baseline-craft-defaults)
+The plan carries the design brief and tokens because the coding agent will not have this skill. In a real plan every color is an actual value, such as a hex code, chosen from the project's own character. They are shown here as descriptions in angle brackets so that no value is copied from this example. [Visual design](visual-design.md#baseline-craft-defaults)
 
 ```text
 Audience and first task: the teacher, standing, marks an arrival with one tap.
 Character: calm, roomy, readable at arm's length.
 
 Tokens
-  color      surface #F7F8F7, card #FFFFFF, text #1E2422, muted text #5E6965,
-             border #DDE2DF, accent #1F7A5C, error #B3261E
+  color      surface <light neutral tinted toward the accent>, card <lighter
+             than the surface>, text <softened near-black>, muted text
+             <mid neutral that still passes contrast>, border <low-contrast
+             neutral>, accent <one hue that fits a calm study room>,
+             error <a red kept for failures only>
   type       One sans-serif family that fully covers the user's language.
              16 body, 20 student name, 28 heading.
              Weights 400 and 600. Line height 1.5

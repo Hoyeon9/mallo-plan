@@ -15,6 +15,9 @@ Read this when the purpose, first usable workflow, and acceptance examples are u
 | The user named a project location | That folder. If it already has a specification, docs folder, or agent instructions, follow its conventions |
 | No location was named | One dedicated folder under the current working directory, `mallo-plan/<project-name>/`, holding every generated document. Use a short lowercase name with hyphens |
 | The session cannot write files | The conversation itself. Give each document as a separate block with a suggested filename |
+| A write is refused or fails | The conversation itself, in the same reply. Do not stop at the error, retry the same path, or pick another location on your own |
+
+The deliverable is the content of the documents. A file is only how it is delivered. When the documents cannot be saved, give the full text of each one in the conversation as a separate block with its filename, say plainly that nothing was saved and why, and carry on with the rest of the handoff. In the closing step, tell the user to save each block under its filename directly inside the project folder instead of moving files.
 
 Use plain filenames such as `plan.md` and `prompt.md` unless the project has its own. The dedicated folder is only a holding place until the project location is known. The documents themselves move to the project, and the folder does not. Write every path inside the documents and the prompt as it will read once the documents sit at the top level of the project folder, so `plan.md` and not `mallo-plan/<project-name>/plan.md`. Leave files outside that folder untouched unless the user named the project location.
 
@@ -30,6 +33,29 @@ Use plain filenames such as `plan.md` and `prompt.md` unless the project has its
 | Data and open decisions | Data flow, applicable safeguards, who can see or send what, unresolved choices and the work they block |
 
 A requirement ID is useful when one requirement has several implementation or verification tasks. In a one-page plan, a clear link from the expected behavior to the check is enough. Separate confirmed facts, defaults, assumptions, and unresolved items. Record expected verification as planned until evidence exists.
+
+## Size the plan
+
+The user reads the plan before anyone builds from it, so every extra line costs them attention.
+
+| Work | Plan length | Checks |
+| --- | --- | --- |
+| One screen, one file flow, or one script | About one page, roughly 40 to 60 lines | 3 to 6 |
+| Several screens or steps, shared data, login, or public access | Two to three pages | One or two for each requirement that carries risk |
+| An existing or larger project | Only what is new, added to its own specification and tracker | As that project tracks them |
+
+Open the plan with a summary for the user in five to eight plain lines: what is being built, the first result, what is left out, what the user has to do, and anything pending. Put the detail for the coding agent below it.
+
+Give something its own line only when it is one of these:
+
+- A decision that changes what gets built
+- A rule the user stated
+- An exception where a wrong result would cause loss, exposure, or a misleading output
+- Something the user has to do or decide
+
+Leave out behavior that any competent implementation would have anyway. Combine minor defaults into one sentence. Give a later phase one line until it starts.
+
+The prompt points to the plan and does not repeat it. It carries the first task, the few checks that matter most, the safety instructions for steps the user will take, and the working habits. Repeat plan content in the prompt only for a handoff without files.
 
 ## Implementation prompt structure
 
@@ -124,3 +150,5 @@ Move files only into a destination the user stated, and never overwrite an exist
 - Any unresolved permission, external transfer, or release check is attached to the affected task.
 - For any applicable sensitive step, the prompt tells a fresh agent what to warn the user about before the action, what safe option to give, and how to verify it without asking for sensitive values.
 - The plan and prompt use the same language and agree on scope, choices, and verification status.
+- The user has the full text of every document, as saved files or in the conversation.
+- The plan fits the length for its size of work and opens with the summary for the user.
