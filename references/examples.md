@@ -6,11 +6,17 @@ Read this when the request has visual output and you want to see how the pieces 
 
 ## During the interview
 
-Restate what you understood, then ask the next question. [Interview flow](interview.md#choose-the-next-question)
+Restate what you understood, then ask the next question with options the user can pick from. [Interview flow](interview.md#make-each-question-easy-to-answer)
 
 > So you want a list for today where one tap marks a student as arrived.
 >
-> If you tap the wrong student, should a second tap undo it?
+> If you tap the wrong student, what should happen?
+>
+> 1. Tap again to undo (recommended)
+> 2. Ask “Did this student arrive?” before every mark
+> 3. No undo on the row, with a separate edit button
+>
+> Any other way works too. Just describe it.
 
 ## Confirm before writing
 

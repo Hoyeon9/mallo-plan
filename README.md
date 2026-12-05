@@ -7,7 +7,7 @@ Mallo Plan은 **AI와 함께 바이브코딩의 결과물을 안정적으로 만
 **진행 순서**
 
 1. 만들 것을 설명한 문서가 있으면 공유받고, 없으면 대략적인 설명을 듣습니다. 요청에 이미 들어 있으면 건너뜁니다.
-2. 추가로 확인이 필요한 것들을 질문합니다. 각 다음 질문 전에는 이해한 내용을 한 문장으로 되짚습니다.
+2. 추가로 확인이 필요한 것들을 질문합니다. 각 다음 질문 전에는 이해한 내용을 한 문장으로 되짚습니다. 질문마다 고를 수 있는 선택지(추천안 표시)나 답변 예시를 함께 주고, 다른 답도 자유롭게 받습니다.
 3. 문서를 쓰기 전에 지금까지 파악된 내용이 맞는지를 한 번 확인합니다.
 4. 계획서(`plan.md`)와 짧은 `AGENTS.md`를 준비하고, 코딩 도구에 붙여 넣을 두세 줄의 시작 문구를 알려 줍니다. 단계가 여러 개인 작업에는 `TODO.md`를 더합니다. 위치를 정해 주지 않았으면 현재 폴더의 `mallo-plan/<프로젝트-이름>/`에 둡니다.
 5. 문서 위치를 알려 주고, 여기서 만들지 다른 곳에서 만들지 물은 뒤 그에 맞는 다음 단계를 안내합니다.
@@ -26,7 +26,7 @@ Mallo Plan is a planning skill that helps you **get reliable results when vibe c
 **How it runs**
 
 1. It asks for a document that describes what you want to build, or a rough description if you have none. This is skipped when the request already includes one.
-2. It asks about anything that still needs to be confirmed. Before each next question, it restates what it understood in one sentence.
+2. It asks about anything that still needs to be confirmed. Before each next question, it restates what it understood in one sentence. Each question comes with options to pick from, with a recommendation marked, or an example answer, and any other answer is welcome.
 3. Before writing the documents, it checks once that what it has understood so far is correct.
 4. It prepares the plan (`plan.md`) and a short `AGENTS.md`, and gives you a two-or-three-line start message to paste into your coding tool. Work with several steps also gets a `TODO.md`. With no location given, they go in `mallo-plan/<project-name>/` under the current folder.
 5. It tells you where the documents are, asks whether you will build here or somewhere else, and gives the matching next step.

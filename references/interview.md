@@ -30,7 +30,7 @@ Mark decisions as confirmed, defaulted, assumed, or pending. Base confirmed fact
 
 ## Opening question
 
-Ask one opening question directly in the user's language. Ask whether the user already has something written about what they want to build that they can share, such as a note, a proposal, a message thread safe to share, a synthetic sample file, or an existing project folder. Tell them a rough or unfinished document is fine. If they have nothing, ask them to describe it roughly in their own words: what it is, who uses it, and what it should produce.
+Ask one opening question directly in the user's language. Ask whether the user already has something written about what they want to build that they can share, such as a note, a proposal, a message thread safe to share, a synthetic sample file, or an existing project folder. Tell them a rough or unfinished document is fine. If they have nothing, ask them to describe it roughly in their own words: what it is, who uses it, and what it should produce. Give one short example of such a description so they can see how rough it may be, such as “A page where I tap each student's name when they arrive, so I can see who hasn't come today.”
 
 Use the material they shared as evidence for the facts below. Apply the [sample review check](security.md#before-opening-planning-samples) before opening potentially sensitive files. Use the request and available safe evidence first. If that is sufficient, continue without opening the source file. If details are missing, ask for column names or a small synthetic example. Skip the opening question when the invoking message already contains the description or the document. Do not ask where the project will be built at this point. That question comes [after the documents are written](handoff.md#closing-question-and-next-step), unless the user has already named a location.
 
@@ -57,6 +57,33 @@ Review every row. Ask only when the available evidence leaves a consequential ga
 | The user defers a consequential decision | State what can proceed and which later decision is needed | Use fictional records to build an internal preview while the allowed audience for real exports is pending. |
 
 Before each next question, say in one sentence what you newly understood or how you interpreted the last answer, then leave a blank line and ask the question. Put it in the user's own terms, such as “So you mean a list of people who have not finished the course yet.” State an interpretation, not a repeat of their words. Skip it when the answer was a plain yes, no, or a choice with nothing to interpret. This also applies to the first question after the opening document or description.
+
+## Make each question easy to answer
+
+Every question comes with something the user can pick or copy. Choose the form by the question.
+
+| Question | Form | What to include |
+| --- | --- | --- |
+| A choice among a few known outcomes | Numbered options | Two to four options, each saying in the user's terms what changes. End with a line inviting any other answer in their own words |
+| A choice the agent could make as a default | Numbered options with a recommendation | Put the recommended option first and mark it as recommended. Add an option for leaving it to the agent |
+| An open question, such as describing an input or a current task | One example answer | A short, concrete example in the user's domain that shows the level of detail wanted. Say a rough answer is fine |
+
+- Keep options mutually exclusive and short enough to read at a glance. Use the user's words and examples, not technical terms.
+- For business rules and exceptions, cover the plausible cases evenly so the options do not decide the rule for the user. When the right answer could be something you have not thought of, give an example answer instead of options.
+- Do not use options to add features or scope the user has not mentioned.
+- When asking several independent questions together, number each question and letter its options so the user can reply with something like “1-a, 2-b.”
+- When the host offers a tool for multiple-choice questions, use it and keep the free-answer path open. Otherwise write the options as a plain numbered list in the reply.
+- A plain yes or no needs no options. The [confirmation before writing](#confirm-before-writing) stays a single open question.
+
+Example, after the restatement:
+
+```text
+If you tap the wrong student, what should happen?
+1. Tap again to undo (recommended)
+2. Ask “Did this student arrive?” before every mark
+3. No undo on the row, with a separate edit button
+Any other way works too. Just describe it.
+```
 
 Start with the decision that changes the most downstream work. Ask one at a time when an answer determines the next question. Group a few independent decisions when the same example answers them. Stop after the user can recognize a useful first result and the plan makes consequential unknowns visible. [Claude Code interviewing guidance](https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first) · [Spec Kit clarification example](https://github.com/github/spec-kit/blob/main/templates/commands/clarify.md) · [Superpowers brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md)
 
