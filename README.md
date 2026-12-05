@@ -44,6 +44,7 @@ Mallo Plan is a planning skill that helps you **get reliable results when vibe c
 | --- | --- |
 | [Interview / 질문 흐름](references/interview.md) | At intake and after an answer changes the scope / 처음 요청을 파악할 때와 답변으로 범위가 바뀔 때 |
 | [Handoff / 계획서와 실행 프롬프트](references/handoff.md) | When drafting the starter plan, prompt, and project rules / 계획서·프롬프트·규칙을 작성할 때 |
+| [Screen example / 화면 예시](references/examples.md) | When the request has visual output and a full example helps / 화면이 있는 요청에서 전체 예시가 필요할 때 |
 | [Architecture / 아키텍처](references/architecture.md) | When choosing a runtime, toolset, or system boundary / 실행 환경·기술·시스템 경계를 정할 때 |
 | [Patterns / 엔지니어링 패턴](references/patterns.md) | When a concrete problem needs a pattern / 구체적인 구조 문제가 있어 패턴을 검토할 때 |
 | [Visual design / 시각 디자인](references/visual-design.md) | When the deliverable has a visual component / 시각 결과물이 필요할 때 |

@@ -45,6 +45,9 @@ Before guiding a user through <applicable sensitive step>, explain the safe plac
 scope, the risky option to avoid, and how to verify the step without exposing data.
 Confirm <normal expected result> and <important failure or permission case>.
 Report how to run it, what you actually verified, and anything still pending.
+When the user reports a problem, ask what they did, what they expected, and what
+they saw, and reproduce it before changing code. Make one change at a time and
+save each working state with version control.
 ```
 
 For visual output, add the design brief and token values to the prompt or point to them in the plan. Tell the agent to define the tokens before building screens, reuse them instead of one-off values, and review one finished screen against them.
@@ -60,6 +63,18 @@ Example instruction to include for a private API key:
 > Before telling the user how to register the API key, explain that the key belongs in the deployment provider's verified private, server-side secret setting for the intended environment. Tell them to avoid public or browser-exposed settings and to keep the value out of chat, screenshots, source files, and the repository. Give the platform-specific steps after checking the official instructions. Verify the setup without requesting or displaying the value. If the private setting cannot be verified, keep the integration disabled and explain what needs to be checked.
 
 Use a short instruction tailored to the next step. If the user says a key was placed in public settings, follow the [secret exposure guidance](security.md#4-safety-guidance-when-the-user-takes-action) before retrying setup.
+
+## After the first result
+
+The user keeps working with the coding agent after the first prompt, and the first result is often not quite right. Give the user these three habits in plain language at the end of the handoff. Put the matching instruction in the prompt, and in the project rules when the project has them, so the receiving agent supports each habit without this skill.
+
+| Habit | What to tell the user | What the prompt tells the agent |
+| --- | --- | --- |
+| Report a wrong result clearly | Say what you did, what you expected, and what happened instead. Paste the message or result as it appeared, after removing passwords, keys, and real personal details | When a report is vague, ask for those three things. Reproduce the problem before changing code, and say what caused it |
+| One change at a time | Ask for one fix or addition, check it, and then ask for the next | Keep each change small. Say what changed and how to check it. Leave unrequested changes out |
+| Save each working state | When something works, ask the agent to save that state so you can return to it | Use version control and save each working state with a plain description. Set it up if the project has none and tell the user. Before a larger change, say how to get back, and never discard the user's work without asking |
+
+Use everyday words with the user, such as “save this state,” and keep the version control commands in the prompt and rules.
 
 ## Worked example: first usable CSV report
 
@@ -84,6 +99,8 @@ how to run it and which checks actually ran.
 
 For a larger handoff, link each affected requirement to a task and a check. For example, `REQ-04: Only authorized team members can export a report` links to the export permission task and its own-team allowed and cross-team denied checks. Use `AGENTS.md` as the route to durable rules and keep verification evidence next to the relevant task. [Addy Osmani's task breakdown](https://github.com/addyosmani/agent-skills/blob/main/skills/planning-and-task-breakdown/SKILL.md) · [Superpowers planning](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md) · [OpenAI's repository guidance](https://openai.com/index/harness-engineering/)
 
+For a request with a screen, the [screen example](examples.md) shows the confirmation summary, the look-and-feel tokens in the plan, the prompt, and the closing guidance together.
+
 ## Closing question and next step
 
 Once the documents exist, list each one with its path and a one-line purpose. Then ask one question in plain language: will the project be built in this folder, or somewhere else? Skip the question when the user already named the location, and go straight to the matching guidance.
@@ -101,6 +118,7 @@ Move files only into a destination the user stated, and never overwrite an exist
 
 - The user knows where each document is and what to do next for the location they chose.
 - Paths inside the documents and the prompt resolve once the documents sit at the top level of the project folder.
+- The user has the three habits for after the first result, and the prompt carries the matching instructions.
 - The user can identify what to paste into their coding tool and what the first result should look like.
 - The coding agent can locate project rules, preserve important behavior, and verify the first useful result.
 - Any unresolved permission, external transfer, or release check is attached to the affected task.
