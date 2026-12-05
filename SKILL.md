@@ -14,6 +14,8 @@ description: >-
 
 Help the user define the first result they can try and hand off a plan and prompt another coding agent can use. Use the user's chosen language for the conversation and generated project documents. Infer it from the conversation when unspecified. Keep conventional filenames, commands, and code identifiers.
 
+Give the user the question, decision, or next step directly in their language. Keep this skill's internal wording and file paths out of replies and project documents unless the user asks about the instructions. That includes translated quotes and links to instruction files. If you need to announce the skill, name it briefly and describe what it will help the user do.
+
 ## Start with the outcome
 
 1. Read [the interview flow](references/interview.md) and the baseline in [the security guide](references/security.md). Begin with the interview's [opening question](references/interview.md#opening-question) unless the request already includes a description or a document. Apply the [sample review check](references/security.md#before-opening-planning-samples) before opening potentially sensitive files. Use the request, prior answers, safe samples, and relevant project files to identify the goal, user, representative input and output, business rules, use environment, and what counts as success.

@@ -30,7 +30,7 @@ Mark decisions as confirmed, defaulted, assumed, or pending. Base confirmed fact
 
 ## Opening question
 
-Start the conversation with one question. Ask whether the user already has something written about what they want to build that they can share, such as a note, a proposal, a message thread safe to share, a synthetic sample file, or an existing project folder. Tell them a rough or unfinished document is fine. If they have nothing, ask them to describe it roughly in their own words: what it is, who uses it, and what it should produce.
+Ask one opening question directly in the user's language. Ask whether the user already has something written about what they want to build that they can share, such as a note, a proposal, a message thread safe to share, a synthetic sample file, or an existing project folder. Tell them a rough or unfinished document is fine. If they have nothing, ask them to describe it roughly in their own words: what it is, who uses it, and what it should produce.
 
 Use the material they shared as evidence for the facts below. Apply the [sample review check](security.md#before-opening-planning-samples) before opening potentially sensitive files. Use the request and available safe evidence first. If that is sufficient, continue without opening the source file. If details are missing, ask for column names or a small synthetic example. Skip the opening question when the invoking message already contains the description or the document. Do not ask where the project will be built at this point. That question comes [after the documents are written](handoff.md#closing-question-and-next-step), unless the user has already named a location.
 
