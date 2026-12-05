@@ -32,7 +32,7 @@ Resolve these paths relative to this skill directory. Read the relevant sections
 | --- | --- |
 | [Interview](references/interview.md) | At intake. Revisit the affected branches when new answers change the scope. |
 | [Security](references/security.md) | Read the baseline at intake. Read the relevant controls when the request involves secrets, sensitive data, files, login, shared storage, databases, external services, or public access. Use the research and launch sections when provider behavior or release prerequisites need verification. |
-| [Architecture](references/architecture.md) | When evaluating a runtime, engine, library, component boundary, state, or data flow. Prefer a maintained existing stack when it fits. |
+| [Architecture](references/architecture.md) | When evaluating a runtime, engine, library, component boundary, state, or data flow. Check what is already usable and weigh any new dependency against the cost of its setup. |
 | [Engineering patterns](references/patterns.md) | When the architecture review finds a concrete problem. Read the matching shortlist entry. Use its research steps if the simpler design or existing framework conventions do not address the problem. |
 | [Visual design](references/visual-design.md) | When presentation changes how the user reads or uses the result, such as a screen, formatted report, chart, or game. For raw CSV, plain-text reports, and basic CLI output, skip this reference unless the user asks for specific visual formatting. |
 | [Handoff](references/handoff.md) | Once the first useful workflow and its acceptance examples are clear enough to write the plan and prompt. |

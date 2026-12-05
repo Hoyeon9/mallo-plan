@@ -4,10 +4,10 @@ Read this once the intended workflow and environment are understood. Use it to m
 
 ## Choose a suitable engine and libraries
 
-1. Prefer the project's existing maintained stack when it can safely support the change. Check the available environment, current project conventions, and version constraints.
-2. For a new project, use the smallest setup that meets the actual platform, data, interaction, and distribution needs. Compare options internally where the choice is consequential. Give the user one recommendation with its practical effect.
-3. Verify material setup assumptions in the official docs for the engine, framework, library, or host. Check maintenance, compatibility, installation burden, licensing where distribution requires it, and whether the defaults support [required security](security.md).
-4. Adopt a dependency to solve an identified need. Use its supported APIs and retain the package manager's reproducible setup. Record commands as verified only after they run successfully.
+1. Check the project's maintained stack and likely tools already available on the target machine. Use existing manifests and read-only checks such as runtime versions and package metadata. Check packages in the runtime that will actually run the tool. Distinguish what's confirmed on the user's machine from what's available only in the agent's environment.
+2. Prefer what is already usable when it meets the first workflow with reasonable implementation and maintenance effort. Choose an established, maintained alternative when it covers a missing capability or materially reduces custom code, repeated manual work, or the risk of wrong results. Weigh that benefit against setup, ongoing maintenance, and how users will run or receive the tool. Give one recommendation and explain the practical tradeoff.
+3. Verify material setup assumptions in the official docs for the engine, framework, library, or host. Check maintenance, compatibility, installation burden, licensing where distribution requires it, and whether the defaults support [required security](security.md). For a new dependency, record why it is needed, where it must be installed, and one check that shows it does the job.
+4. Identify required setup in the plan. During implementation, use the project's usual package manager or the tool's official distribution channel and keep the setup reproducible. Carry out routine setup when authorized and permitted. If the environment requires approval, request it for the specific install when needed, explain the benefit, and continue any independent work. Record commands as verified only after they run successfully.
 
 | Situation | Starting point | Revisit when |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Read this once the intended workflow and environment are understood. Use it to m
 
 ## Make the choice concrete
 
-- **Local file tool.** Start with the runtime the user can already run, provided it can read the format and preserve privacy. Use a script or simple local interface for select, preview, and save. Introduce a browser or desktop runtime when the target distribution or file access requires it. Verify which install, browser, or runtime is actually needed before promising a zero-install flow.
+- **Local file tool.** Decide how the user will select files and view results separately from where file processing runs. Choose the simplest setup that supports that workflow on the target machine and verify any setup the user will need.
 - **Shared records.** Start with feature modules in one deployable app. Keep sign-in, record authorization, and persistence at trusted boundaries. An authenticated user only has access granted to their role and records. Split deployment boundaries when independent releases, scaling, or isolation are actual needs and the project can operate them. [Monolith First](https://martinfowler.com/bliki/MonolithFirst.html) · [Security](security.md)
 - **Small game.** Prioritize the device, controls, and distribution route for the first playable version. Verify the available engine version, export target, and how the user will open the result in official docs. A useful early milestone is one controllable action with visible feedback on the target device. Add packages only for capabilities that milestone or a confirmed requirement needs.
 - **Existing project.** Inspect the dependency manifest, the normal entry point, a nearby feature, and its checks. Reuse the matched conventions unless they cannot satisfy the stated requirement. Put any new dependency or changed boundary behind a concrete reason and verification case.
