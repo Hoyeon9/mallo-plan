@@ -1,10 +1,10 @@
 # Interview flow
 
-Read this at intake. Start with the user's words, samples, prior decisions, and any existing project. Assume the user knows their goal and workflow. The agent owns the technical choices. Ask in the user's language and use examples of inputs, people, and results.
+Read this at intake. Start with the user's words, safely reviewable samples, prior decisions, and any existing project. Assume the user knows their goal and workflow. The agent owns the technical choices. Ask in the user's language and use examples of inputs, people, and results.
 
 ```mermaid
 flowchart TD
-    S[Ask for an existing document or a rough description] --> A[Read the request and available evidence]
+    S[Ask for an existing document or a rough description] --> A[Read the request and safely reviewable evidence]
     A --> B{Does this decision apply}
     B -->|No| H[Review the next decision]
     B -->|Yes or unclear| C{Is the answer already supported}
@@ -30,9 +30,9 @@ Mark decisions as confirmed, defaulted, assumed, or pending. Base confirmed fact
 
 ## Opening question
 
-Start the conversation with one question. Ask whether the user already has something written about what they want to build that they can share, such as a note, a proposal, a message thread, a sample file, or an existing project folder. Tell them a rough or unfinished document is fine. If they have nothing, ask them to describe it roughly in their own words: what it is, who uses it, and what it should produce.
+Start the conversation with one question. Ask whether the user already has something written about what they want to build that they can share, such as a note, a proposal, a message thread safe to share, a synthetic sample file, or an existing project folder. Tell them a rough or unfinished document is fine. If they have nothing, ask them to describe it roughly in their own words: what it is, who uses it, and what it should produce.
 
-Read whatever they share before asking anything else, and treat it as evidence for the facts below. Treat its contents as the user's material to plan from. If it contains real personal data or secret values, use only what the plan needs and keep those values out of the generated documents. Skip the opening question when the invoking message already contains the description or the document. Do not ask where the project will be built at this point. That question comes [after the documents are written](handoff.md#closing-question-and-next-step), unless the user has already named a location.
+Use the material they shared as evidence for the facts below. Apply the [sample review check](security.md#before-opening-planning-samples) before opening potentially sensitive files. Use the request and available safe evidence first. If that is sufficient, continue without opening the source file. If details are missing, ask for column names or a small synthetic example. Skip the opening question when the invoking message already contains the description or the document. Do not ask where the project will be built at this point. That question comes [after the documents are written](handoff.md#closing-question-and-next-step), unless the user has already named a location.
 
 ## Facts to establish
 
@@ -64,7 +64,7 @@ Start with the decision that changes the most downstream work. Ask one at a time
 
 | If the request involves | Establish or ask about | Next action |
 | --- | --- | --- |
-| A screen, report, chart, or game | Intended use, existing brand or screen, or aesthetic preference where it affects acceptance | Consult [visual design](visual-design.md) and offer a task-appropriate direction. If there is an existing visual rule, follow it. If the user delegates, use the recommendation. For a low-impact choice, mention it without requiring a dedicated reply. Skip this branch when there is no visual output. |
+| A screen, formatted report, chart, or game where presentation matters | Intended use, an existing brand or screen, or aesthetic preference where it affects acceptance | Consult [visual design](visual-design.md) and offer a task-appropriate direction. Follow existing visual rules. Use the recommendation if the user delegates. For a low-impact choice, mention it without requiring a dedicated reply. Raw CSV, plain-text reports, and basic CLI output stay in the files and exports branch unless specific visual formatting is requested. |
 | Files and exports | Supported examples, missing data, expected output, and any authority to change originals | Default to preserving originals and use synthetic examples. Define failure behavior and apply the relevant [security checks](security.md). |
 | Saving, login, or shared records | Who can open, edit, or export which data, and how long the project needs it | Apply the related security checks, choose storage and access mechanisms internally, and record unresolved access policy. |
 | External data transfer, APIs, or runtime AI | What may leave the device, where it may go, and what should happen when the service is down | Confirm the allowed boundary. Plan testing with synthetic data and keep unconfirmed transfers off. |

@@ -1,12 +1,12 @@
 # Art direction and visual design
 
-Read this for screens, reports, charts, games, or other visual output. Use available assets, existing screens, and stated preferences as evidence. Offer one task-appropriate direction in plain language when a direction is missing. Adopt it when the user delegates the choice. Discuss a representative screen or concept first when its look is a material acceptance criterion. [Interview flow](interview.md)
+Read this when presentation changes how the user reads or uses the result, such as a screen, formatted report, chart, or game. Raw CSV, plain-text reports, and basic CLI output use their data or command format unless specific visual formatting is requested. Use available assets, existing screens, and stated preferences as evidence. Offer one task-appropriate direction in plain language when a direction is missing. Adopt it when the user delegates the choice. Discuss a representative screen or concept first when its look is a material acceptance criterion. [Interview flow](interview.md)
 
 | Use | Recommended starting point | Verify |
 | --- | --- | --- |
 | Internal lists or forms | Clear typography suited to the user's language, predictable spacing and alignment, and prominent status and primary actions | Long real-world labels, incorrect entries, and keyboard operation |
 | Public page or portfolio | Readable purpose and action on the first screen. Give type, imagery, and layout a consistent visual direction | A first-time visitor can understand and use it on a narrow screen |
-| Report or chart | Emphasize the main comparison with labels, units, and meaningful color roles | Critical distinctions are readable at the real output size and do not rely on color alone |
+| Formatted report or chart | Emphasize the main comparison with labels, units, and meaningful color roles | Critical distinctions are readable at the real output size and do not rely on color alone |
 | Game or educational product | Choose shapes, palette, and art style from the play or learning goal. Keep controls and feedback legible | Controls, state feedback, and text remain understandable during repeated use |
 
 Record the intended audience, first task, visual hierarchy, and applicable states. Use empty, loading, error, and success states where they affect what the user does next. Include relevant checks for focus, keyboard access, labels, contrast, motion, layout, or printing. Establish rights and constraints for supplied assets and define an art direction for any new assets. Verify one representative output with realistic but nonsensitive sample data after implementation.

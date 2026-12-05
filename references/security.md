@@ -11,6 +11,10 @@ Read the baseline at intake. Read the applicable sections after identifying the 
 
 Ask the user about policy in ordinary language. Examples include “Who should be able to open or download these files?” and “May the app send any of this information to an outside service?” Default to restricted access while policy is undecided. Continue with synthetic data or unaffected work while keeping real-data transfer, sharing, and irreversible actions behind their prerequisites.
 
+### Before opening planning samples
+
+Use the request, file description, and any already safe evidence to judge sensitivity before reading the file contents. A personnel list, customer export, credential/configuration file, or uncertain real-data sample may contain information the planner does not need. Sharing a file alone does not establish permission to inspect or transfer sensitive contents. Prefer a list of column names, a description of the format, or a few fictional rows supplied separately. If those are enough, continue without opening the file. If real content is essential, confirm the allowed scope and that the current environment is appropriate, then read only the necessary portion. Keep actual personal values and secrets out of the handoff.
+
 ## 2. Controls to activate
 
 | Trigger | Required planning and implementation checks | What to verify |
