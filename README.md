@@ -9,7 +9,7 @@ Mallo Plan은 **AI와 함께 바이브코딩의 결과물을 안정적으로 만
 1. 만들 것을 설명한 문서가 있으면 공유받고, 없으면 대략적인 설명을 듣습니다. 요청에 이미 들어 있으면 건너뜁니다.
 2. 추가로 확인이 필요한 것들을 질문합니다. 각 다음 질문 전에는 이해한 내용을 한 문장으로 되짚습니다.
 3. 문서를 쓰기 전에 지금까지 파악된 내용이 맞는지를 한 번 확인합니다.
-4. 계획서와 실행 프롬프트를 씁니다. 위치를 정해 주지 않았으면 현재 폴더의 `mallo-plan/<프로젝트-이름>/`에 둡니다.
+4. 계획서, 실행 프롬프트, 짧은 `AGENTS.md`를 준비합니다. 위치를 정해 주지 않았으면 현재 폴더의 `mallo-plan/<프로젝트-이름>/`에 둡니다.
 5. 문서 위치를 알려 주고, 여기서 만들지 다른 곳에서 만들지 물은 뒤 그에 맞는 다음 단계를 안내합니다.
 
 **원칙**
@@ -17,7 +17,7 @@ Mallo Plan은 **AI와 함께 바이브코딩의 결과물을 안정적으로 만
 - **질문은 추가 정보가 필요할 때만.** 시작할 때 자료를 받는 것과 쓰기 전에 한 번 확인하는 것 외에는, 대화와 예시에서 답을 먼저 찾습니다. 화면이 필요하고 스타일이 미정이면 용도에 맞는 권장안을 주고 취향을 확인합니다. 화면이 없는 도구는 결과 형식이나 잘못된 입력을 처리하는 방식으로 바로 넘어갑니다.
 - **기술 선택은 에이전트가.** 실제 사용할 환경에서 이미 쓸 수 있는 도구부터 확인합니다. 새 도구가 필요한 기능을 제공하거나 구현·반복 작업을 크게 줄여 주면 설치 부담을 감안해도 채택합니다. 사용자가 알아야 하는 차이는 “처음 한 번 설치하면 돼요”, “자료는 이 PC에서만 처리해요”처럼 설명합니다. 사용자가 물으면 선택 이유를 풀어서 설명합니다. [기술 선택 기준](references/architecture.md)
 - **보안은 기능에 맞춰 자동 적용.** 자료의 저장·전송, 개인정보 노출, API 키, 로그인·권한, DB, 공개 서비스의 악용 방지를 기본으로 점검합니다. 실제 자료를 쓰거나 공개하는 데 필요한 조건이 미정이면 가상 자료로 가능한 작업을 이어가고, 해당 기능에 확인 조건을 붙입니다. 기술별 추가 조사와 검증 기준은 [보안 문서](references/security.md)에 있습니다.
-- **산출물은 바로 쓸 수 있게.** 작은 작업은 한 장의 계획과 복사해 쓸 수 있는 첫 실행 프롬프트로 시작합니다. 필요에 따라 명세·TODO·`AGENTS.md`·규칙 문서를 추가하고, 다음 에이전트가 이전 대화 없이도 목표와 완료 기준을 읽을 수 있게 합니다. [인계 규칙](references/handoff.md)
+- **산출물은 바로 쓸 수 있게.** 작은 작업도 한 장의 계획, 복사해 쓸 수 있는 첫 실행 프롬프트, 짧은 `AGENTS.md`로 시작합니다. `AGENTS.md`는 에이전트가 작업 전에 계획서와 프롬프트를 읽도록 안내합니다. 프로젝트에 지침이 이미 있으면 그 파일에 안내를 추가합니다. [인계 규칙](references/handoff.md)
 
 ## English
 
@@ -28,7 +28,7 @@ Mallo Plan is a planning skill that helps you **get reliable results when vibe c
 1. It asks for a document that describes what you want to build, or a rough description if you have none. This is skipped when the request already includes one.
 2. It asks about anything that still needs to be confirmed. Before each next question, it restates what it understood in one sentence.
 3. Before writing the documents, it checks once that what it has understood so far is correct.
-4. It writes the plan and the implementation prompt. With no location given, they go in `mallo-plan/<project-name>/` under the current folder.
+4. It prepares the plan, the implementation prompt, and a short `AGENTS.md`. With no location given, they go in `mallo-plan/<project-name>/` under the current folder.
 5. It tells you where the documents are, asks whether you will build here or somewhere else, and gives the matching next step.
 
 **Principles**
@@ -36,7 +36,7 @@ Mallo Plan is a planning skill that helps you **get reliable results when vibe c
 - **Ask only when more information is needed.** Apart from collecting material at the start and confirming once before writing, look for answers in the conversation and examples first. If the project needs a screen and its style is still open, recommend a direction suited to the task and ask about preferences. For tools without a screen, move on to decisions such as the output format or how to handle invalid inputs.
 - **Let the agent make technical choices.** Check which tools are already usable where the project will run. Add a tool when a needed capability or substantial savings in implementation or recurring work justify the setup. Explain practical differences in everyday terms, such as “You'll need a one-time setup” or “Your data is processed only on this PC.” Explain the reasoning when asked. [Technology choices](references/architecture.md)
 - **Apply security automatically as features require it.** Review how data is stored and transferred, where personal information could be exposed, how API keys and permissions are handled, how the database is protected, and how to prevent abuse of public services. If requirements for using real data or making a feature public are unclear, continue with synthetic data where possible and record what must be confirmed for that feature. See the [security guide](references/security.md) for additional research and verification criteria.
-- **Make deliverables ready to use.** For a small task, start with a one-page plan and a copy-ready prompt for the first implementation step. Add a specification, TODO list, `AGENTS.md`, and project rules as needed. The next agent should be able to find the goal and acceptance criteria without the original conversation. [Handoff rules](references/handoff.md)
+- **Make deliverables ready to use.** Even a small task starts with a one-page plan, a copy-ready prompt, and a short `AGENTS.md`. The agent instructions direct the coding agent to read the plan and prompt before editing. If the project already has instructions, add the pointers there. [Handoff rules](references/handoff.md)
 
 ## Reference map / 참고 문서
 

@@ -54,7 +54,7 @@ well as color, text contrast checked on the real backgrounds
 ## Prompt excerpt
 
 ```text
-Build the attendance page described in plan.md. Read plan.md before editing.
+Build the attendance page described in plan.md. Read AGENTS.md and plan.md before editing.
 Start with today's list: tap a row to mark the student arrived, tap again to
 undo, and show how many have not arrived. Keep every record on the device
 and use the fictional student names in plan.md.
@@ -72,17 +72,31 @@ and reproduce it before changing code. Make one change at a time. Save each
 working state with version control and tell me when you have done so.
 ```
 
+## AGENTS.md excerpt
+
+```markdown
+# Project instructions
+
+Before editing, read [plan.md](plan.md) for the scope and checks and
+[prompt.md](prompt.md) for the first milestone. In later sessions, check the
+current task and use the prompt as context for how the project began.
+
+Keep attendance records on the device and use fictional names in examples
+and checks.
+```
+
 ## Closing
 
-> I wrote two documents.
+> I wrote three documents.
 >
 > - `mallo-plan/attendance-check/plan.md`: what we are building and how to check it
 > - `mallo-plan/attendance-check/prompt.md`: the text to paste into your coding tool
+> - `mallo-plan/attendance-check/AGENTS.md`: where the coding agent starts and the rules it follows
 >
 > Will you build this in this folder, or somewhere else?
 
 The user answers that the project will live in `D:\study-room`, which this session cannot reach.
 
-> Move `plan.md` and `prompt.md` into `D:\study-room`, directly inside it and not in a subfolder. Then open your coding tool in that folder and paste the contents of `prompt.md`. The first thing you should be able to try is today's list with a working tap.
+> Move `plan.md`, `prompt.md`, and `AGENTS.md` into `D:\study-room`, directly inside it and not in a subfolder. Then open your coding tool in that folder and paste the contents of `prompt.md`. The first thing you should be able to try is today's list with a working tap.
 >
 > Three habits will help from there. If something looks wrong, tell it what you did, what you expected, and what you saw. Ask for one change at a time. When something works, ask it to save that state so you can come back to it.

@@ -6,7 +6,9 @@ Read this when the purpose, first usable workflow, and acceptance examples are u
 
 1. **Starter plan.** Describe the goal, user, representative input and desired output, what the first version includes, how it runs, and how to recognize success. State any setup, cost, sharing, or data-handling consequence the user needs to know.
 2. **Copy-ready implementation prompt.** Give a new agent enough context to implement and check the first useful step. Use the project plan as the source of truth. For a file-less handoff, include the required context inline.
-3. **Project rules and task tracking when needed.** A small tool can put the specification, ordered checklist, and constraints in one plan. For a larger or existing project, use the current specification, plan, task tracker, and agent instructions. Put persistent instructions near the work and link them from a short `AGENTS.md`. Use existing files when they already serve that role.
+3. **Short `AGENTS.md`.** Create it at the project root by default, even for small projects. Start with an instruction to read `plan.md` and `prompt.md` before editing, using links to the actual handoff files. Identify the plan as the source for scope and checks and the prompt as the starting instructions for the first milestone. In later sessions, use the prompt as context and follow the current task and project state. Keep enduring project rules here and link to details in the plan. A small tool can keep its specification and checklist in the plan.
+
+If the project already has an `AGENTS.md` or equivalent, reuse it. Add a short pointer to the handoff where it fits, preserving current rules and conventions. Use the existing specification and tracker where they already serve that role.
 
 ## Where the documents go
 
@@ -19,7 +21,7 @@ Read this when the purpose, first usable workflow, and acceptance examples are u
 
 The deliverable is the content of the documents. A file is only how it is delivered. When the documents cannot be saved, give the full text of each one in the conversation as a separate block with its filename, say plainly that nothing was saved and why, and carry on with the rest of the handoff. In the closing step, tell the user to save each block under its filename directly inside the project folder instead of moving files.
 
-Use plain filenames such as `plan.md` and `prompt.md` unless the project has its own. The dedicated folder is only a holding place until the project location is known. The documents themselves move to the project, and the folder does not. Write every path inside the documents and the prompt as it will read once the documents sit at the top level of the project folder, so `plan.md` and not `mallo-plan/<project-name>/plan.md`. Leave files outside that folder untouched unless the user named the project location.
+Use `plan.md`, `prompt.md`, and `AGENTS.md` unless the project has its own conventions. The dedicated folder is only a holding place until the project location is known. The documents themselves move to the project, and the folder does not. Write every path inside the documents and the prompt as it will read once the documents sit at the top level of the project folder, so `plan.md` and not `mallo-plan/<project-name>/plan.md`. Leave files outside that folder untouched unless the user named the project location.
 
 ## Starter plan outline
 
@@ -63,7 +65,7 @@ Localize this structure. Fill it with concrete project facts, keep the safeguard
 
 ```text
 Build the first usable workflow described in the project plan: <goal and scope>.
-Read <project-local plan and applicable rules> before editing.
+Read <project agent instructions> and <project-local plan> before editing.
 Start with <first end-to-end task>. Preserve <existing constraints and data boundaries>.
 Use synthetic samples unless real-data use is confirmed. Keep secrets in the supported
 configuration mechanism. Leave <unresolved feature> disabled until <decision or check>.
@@ -125,7 +127,7 @@ how to run it and which checks actually ran.
 
 For a larger handoff, link each affected requirement to a task and a check. For example, `REQ-04: Only authorized team members can export a report` links to the export permission task and its own-team allowed and cross-team denied checks. Use `AGENTS.md` as the route to durable rules and keep verification evidence next to the relevant task. [Addy Osmani's task breakdown](https://github.com/addyosmani/agent-skills/blob/main/skills/planning-and-task-breakdown/SKILL.md) · [Superpowers planning](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md) · [OpenAI's repository guidance](https://openai.com/index/harness-engineering/)
 
-For a request with a screen, the [screen example](examples.md) shows the confirmation summary, the look-and-feel tokens in the plan, the prompt, and the closing guidance together.
+For a request with a screen, the [screen example](examples.md) shows the confirmation summary, the look-and-feel tokens in the plan, the prompt, `AGENTS.md`, and the closing guidance together.
 
 ## Closing question and next step
 
@@ -135,10 +137,10 @@ Once the documents exist, list each one with its path and a one-line purpose. Th
 | --- | --- |
 | Here, in this location | Move the generated documents out of the holding folder to the top level of this location and report the new paths. Tell the user they can continue here by pasting the prompt, and name the file to open first. If they also asked for implementation, continue from the prompt |
 | A new location elsewhere | Only the generated documents move. When the session can reach the destination, offer to move them to its top level and report the new paths. Otherwise list the files by name and tell the user to move just those files into the project folder, directly inside it and not in a subfolder, then start the coding session there. Say that the paths in the prompt already assume that placement, so nothing needs editing |
-| An existing project elsewhere | Same as a new location. Also tell the user that the receiving agent should fit the plan into that project's existing specification, task tracker, and agent instructions before editing code, and say so in the prompt. If the documents end up somewhere other than the top level, the paths inside them must be updated to match |
+| An existing project elsewhere | Fit the plan and prompt into the project's existing specification and task tracker. Update document links to match the destination and tell the receiving agent to follow the project's conventions |
 | Not decided yet | Leave the documents in the holding folder, repeat their location, and explain that only those files need to be moved into the project later |
 
-Move files only into a destination the user stated, and never overwrite an existing file there without asking. After moving every document, remove the holding folder if it is empty. Report the final paths and what to paste or open first.
+Move files only into a destination the user stated, and never overwrite an existing file there without asking. If the destination has agent instructions, add the relevant handoff links and rules there instead of moving the draft `AGENTS.md` over them. If the destination is an existing project you cannot inspect, tell the user to reuse any instructions they already have and use the draft `AGENTS.md` only if they have none. After moving every document, remove the holding folder if it is empty. Report the final paths and what to paste or open first.
 
 ## Final handoff check
 
@@ -146,7 +148,7 @@ Move files only into a destination the user stated, and never overwrite an exist
 - Paths inside the documents and the prompt resolve once the documents sit at the top level of the project folder.
 - The user has the three habits for after the first result, and the prompt carries the matching instructions.
 - The user can identify what to paste into their coding tool and what the first result should look like.
-- The coding agent can locate project rules, preserve important behavior, and verify the first useful result.
+- The project's `AGENTS.md` or equivalent tells the coding agent to read the plan and prompt before editing and links to the actual files.
 - Any unresolved permission, external transfer, or release check is attached to the affected task.
 - For any applicable sensitive step, the prompt tells a fresh agent what to warn the user about before the action, what safe option to give, and how to verify it without asking for sensitive values.
 - The plan and prompt use the same language and agree on scope, choices, and verification status.
