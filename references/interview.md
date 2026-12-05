@@ -32,7 +32,7 @@ Mark decisions as confirmed, defaulted, assumed, or pending. Base confirmed fact
 
 Ask one opening question directly in the user's language. Ask whether the user already has something written about what they want to build that they can share, such as a note, a proposal, a message thread safe to share, a synthetic sample file, or an existing project folder. Tell them a rough or unfinished document is fine. If they have nothing, ask them to describe it roughly in their own words: what it is, who uses it, and what it should produce. Give one short example of such a description so they can see how rough it may be, such as “A page where I tap each student's name when they arrive, so I can see who hasn't come today.”
 
-Use the material they shared as evidence for the facts below. Apply the [sample review check](security.md#before-opening-planning-samples) before opening potentially sensitive files. Use the request and available safe evidence first. If that is sufficient, continue without opening the source file. If details are missing, ask for column names or a small synthetic example. Skip the opening question when the invoking message already contains the description or the document. Do not ask where the project will be built at this point. That question comes [after the documents are written](handoff.md#closing-question-and-next-step), unless the user has already named a location.
+Use the material they shared as evidence for the facts below. Apply the [sample review check](security.md#before-opening-planning-samples) before opening potentially sensitive files. Use the request and available safe evidence first. If that is sufficient, continue without opening the source file. If details are missing, ask for [the file itself in a safe form](#make-each-question-easy-to-answer) before asking the user to type out its structure. Skip the opening question when the invoking message already contains the description or the document. Do not ask where the project will be built at this point. That question comes [after the documents are written](handoff.md#closing-question-and-next-step), unless the user has already named a location.
 
 ## Facts to establish
 
@@ -66,6 +66,7 @@ Every question comes with something the user can pick or copy. Choose the form b
 | --- | --- | --- |
 | A choice among a few known outcomes | Numbered options | Two to four options, each saying in the user's terms what changes. End with a line inviting any other answer in their own words |
 | A choice the agent could make as a default | Numbered options with a recommendation | Put the recommended option first and mark it as recommended. Add an option for leaving it to the agent |
+| The structure of a file, such as a form's fields, a spreadsheet's columns, or an export's layout | A request for the file, then a typed fallback | Ask for the file first, in this order: a blank form or template, then a copy with the real values removed or replaced with fake ones. Say in one line not to send names, contact details, or other real personal values. Then offer typing the field names, with an example answer, for when uploading is hard. When the session cannot receive files, skip straight to the typed answer |
 | An open question, such as describing an input or a current task | One example answer | A short, concrete example in the user's domain that shows the level of detail wanted. Say a rough answer is fine |
 
 - Keep options mutually exclusive and short enough to read at a glance. Use the user's words and examples, not technical terms.
@@ -75,7 +76,7 @@ Every question comes with something the user can pick or copy. Choose the form b
 - When the host offers a tool for multiple-choice questions, use it and keep the free-answer path open. Otherwise write the options as a plain numbered list in the reply.
 - A plain yes or no needs no options. The [confirmation before writing](#confirm-before-writing) stays a single open question.
 
-Example, after the restatement:
+Examples, after the restatement:
 
 ```text
 If you tap the wrong student, what should happen?
@@ -83,6 +84,16 @@ If you tap the wrong student, what should happen?
 2. Ask “Did this student arrive?” before every mark
 3. No undo on the row, with a separate edit button
 Any other way works too. Just describe it.
+```
+
+```text
+If you can upload the submission form, I'll read the fields from it myself.
+A blank form is best. If it is filled in, remove or replace real names and
+contact details first.
+If uploading is hard, just type the field names, and note any field that is
+required only in some cases.
+For example: “Department, course, instructor, period, enrollment. All required,
+but instructor can be blank while it is undecided.”
 ```
 
 Start with the decision that changes the most downstream work. Ask one at a time when an answer determines the next question. Group a few independent decisions when the same example answers them. Stop after the user can recognize a useful first result and the plan makes consequential unknowns visible. [Claude Code interviewing guidance](https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first) · [Spec Kit clarification example](https://github.com/github/spec-kit/blob/main/templates/commands/clarify.md) · [Superpowers brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md)
