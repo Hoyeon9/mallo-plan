@@ -1,3 +1,5 @@
 .vscode/
 
 tmp_docs/
+
+.DS_Store
